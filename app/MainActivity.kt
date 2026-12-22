@@ -34,22 +34,21 @@ class MainActivity : Activity() {
         socket.connect()
 
         val format = AudioFormat.Builder()
-            .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
-            .setSampleRate(22050)
-            .setChannelMask(AudioFormat.CHANNEL_OUT_STEREO)
-            .build()
-        val minSize = AudioTrack.getMinBufferSize(22050, AudioFormat.CHANNEL_OUT_STEREO, AudioFormat.ENCODING_PCM_16BIT)
-        val track = AudioTrack.Builder()
-            .setAudioFormat(format)
-            .setBufferSizeInBytes(minSize * 2)
-            .build()
-        track.play()
+    .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+    .setSampleRate(22050)
+    .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
+    .build()
+val track = AudioTrack.Builder()
+    .setAudioFormat(format)
+    .setBufferSizeInBytes(22050) // half a second of 16-bit mono
+    .build()
+track.play()
 
-        val input = DataInputStream(socket.inputStream)
-        val buffer = ByteArray(4096)
-        while (true) {
-            input.readFully(buffer)
-            track.write(buffer, 0, buffer.size)
-        }
+val input = DataInputStream(socket.inputStream)
+val buffer = ByteArray(1024)
+while (true) {
+    input.readFully(buffer)
+    track.write(buffer, 0, buffer.size)
+}
     }
 }

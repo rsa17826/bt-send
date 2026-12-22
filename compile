@@ -1,0 +1,5 @@
+#!/usr/bin/env sh
+set -eu
+cd app
+nix-shell --log-format bar-with-logs --run "bash build.sh" && adb install -r app.apk
+echo "install successful!"

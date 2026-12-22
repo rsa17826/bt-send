@@ -22,7 +22,10 @@ rec = subprocess.Popen(
   ],
   stdout=subprocess.PIPE,
 )
+# import array
+
 while chunk := rec.stdout.read(4096):
+  # print(max(map(abs, array.array("h", chunk))), end="\r", flush=True)
   phone.sendall(chunk)
 
 raise RuntimeError(f"parec stopped with code {rec.wait()}")
