@@ -17,7 +17,7 @@ rec = subprocess.Popen(
     "--raw",
     "--format=s16le",
     "--rate=22050",
-    "--channels=2",
+    "--channels=1",
     "--latency-msec=50",
   ],
   stdout=subprocess.PIPE,
