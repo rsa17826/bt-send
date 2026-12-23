@@ -24,7 +24,10 @@ class MainActivity : Activity() {
         check(results[0] == PackageManager.PERMISSION_GRANTED) { "Bluetooth permission denied" }
         thread { play() }
     }
-
+override fun onDestroy() {
+    super.onDestroy()
+    android.os.Process.killProcess(android.os.Process.myPid())
+}
     private fun play() {
         val device = getSystemService(BluetoothManager::class.java).adapter.getRemoteDevice(PC_MAC)
         // hidden API: connects to a fixed channel without a service lookup
@@ -35,12 +38,14 @@ class MainActivity : Activity() {
 
         val format = AudioFormat.Builder()
     .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
-    .setSampleRate(22050)
+    .setSampleRate(16000)
     .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
     .build()
+val minSize = AudioTrack.getMinBufferSize(22050, AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT)
+android.util.Log.i("pcaudio", "min buffer: $minSize bytes")
 val track = AudioTrack.Builder()
     .setAudioFormat(format)
-    .setBufferSizeInBytes(22050) // half a second of 16-bit mono
+    .setBufferSizeInBytes(minSize*20)
     .build()
 track.play()
 
@@ -49,7 +54,7 @@ val buffer = ByteArray(1024)
 while (true) {
     input.readFully(buffer)
     // over 8192 bytes waiting (about 0.2 s at 22050 Hz mono): skip to catch up
-    if (input.available() > 8192) continue
+    if (input.available() > 4096) continue
     track.write(buffer, 0, buffer.size)
 }
     }
