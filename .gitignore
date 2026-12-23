@@ -8,6 +8,7 @@ __pycache__
 .ruff_cache
 app/out
 **/*.apk
+**/*.apk*
 .android-sdk
 **/.android-sdk
 .gradle

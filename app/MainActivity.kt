@@ -48,6 +48,8 @@ val input = DataInputStream(socket.inputStream)
 val buffer = ByteArray(1024)
 while (true) {
     input.readFully(buffer)
+    // over 8192 bytes waiting (about 0.2 s at 22050 Hz mono): skip to catch up
+    if (input.available() > 8192) continue
     track.write(buffer, 0, buffer.size)
 }
     }
